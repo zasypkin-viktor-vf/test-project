@@ -121,7 +121,8 @@ body {
 }
 
 .panel input,
-.panel textarea {
+.panel textarea,
+.panel select {
   margin-top: 6px;
   width: 100%;
   border: 1px solid #d5baa3;
@@ -150,6 +151,27 @@ body {
 
 .status {
   min-height: 1.2em;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle input {
+  width: auto;
+  margin: 0;
+}
+
+.preview {
+  margin-top: 12px;
+  background: #2a2019;
+  color: #ffe8d4;
+  padding: 10px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.78rem;
 }
 
 @keyframes rise {

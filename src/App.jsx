@@ -62,8 +62,11 @@ export default function App() {
   const [owner, setOwner] = useState("zasypkin-viktor-vf");
   const [repo, setRepo] = useState("test-project");
   const [pullNumber, setPullNumber] = useState("1");
+  const [reviewEvent, setReviewEvent] = useState("COMMENT");
+  const [dryRun, setDryRun] = useState(true);
   const [status, setStatus] = useState("Idle");
   const [isPosting, setIsPosting] = useState(false);
+  const [lastPreview, setLastPreview] = useState("");
 
   const findings = useMemo(() => buildFindingsFromText(changeNotes), [changeNotes]);
 
@@ -83,9 +86,16 @@ export default function App() {
         pullNumber,
         summary,
         findings,
+        event: reviewEvent,
+        dryRun,
       });
 
       if (result.ok) {
+        if (result.preview) {
+          setLastPreview(JSON.stringify(result.preview, null, 2));
+        } else {
+          setLastPreview("");
+        }
         setStatus(result.url ? `${result.message} ${result.url}` : result.message);
       } else {
         setStatus(result.message || "Failed to post review.");
@@ -155,7 +165,20 @@ export default function App() {
               Pull Number
               <input value={pullNumber} onChange={(event) => setPullNumber(event.target.value)} />
             </label>
+            <label>
+              Review Event
+              <select value={reviewEvent} onChange={(event) => setReviewEvent(event.target.value)}>
+                <option value="COMMENT">COMMENT</option>
+                <option value="REQUEST_CHANGES">REQUEST_CHANGES</option>
+                <option value="APPROVE">APPROVE</option>
+              </select>
+            </label>
           </div>
+
+          <label className="toggle">
+            <input type="checkbox" checked={dryRun} onChange={(event) => setDryRun(event.target.checked)} />
+            Dry run mode (preview payload, do not call GitHub)
+          </label>
 
           <div className="findings">
             <h3>Generated Findings</h3>
@@ -170,6 +193,11 @@ export default function App() {
             {isPosting ? "Posting..." : "Post Review to GitHub"}
           </button>
           <p className="status">{status}</p>
+          {lastPreview ? (
+            <pre className="preview" aria-label="dry-run-preview">
+              {lastPreview}
+            </pre>
+          ) : null}
         </div>
       </section>
     </div>
