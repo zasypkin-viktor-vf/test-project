@@ -23,7 +23,8 @@ function createReviewBody(summary, findings) {
 
 async function postPullRequestReview(payload) {
   const token = process.env.GITHUB_TOKEN;
-  if (!token) {
+  const dryRun = Boolean(payload.dryRun);
+  if (!token && !dryRun) {
     return {
       ok: false,
       message: "GITHUB_TOKEN is missing. Add it in your environment before posting.",
@@ -35,6 +36,9 @@ async function postPullRequestReview(payload) {
   const pullNumber = toInt(payload.pullNumber);
   const summary = String(payload.summary || "").trim();
   const findings = Array.isArray(payload.findings) ? payload.findings : [];
+  const event = ["COMMENT", "REQUEST_CHANGES", "APPROVE"].includes(payload.event)
+    ? payload.event
+    : "COMMENT";
 
   if (!owner || !repo || Number.isNaN(pullNumber)) {
     return {
@@ -46,6 +50,22 @@ async function postPullRequestReview(payload) {
   const body = createReviewBody(summary, findings);
   const endpoint = `https://api.github.com/repos/${owner}/${repo}/pulls/${pullNumber}/reviews`;
 
+  const requestPayload = {
+    body,
+    event,
+  };
+
+  if (dryRun) {
+    return {
+      ok: true,
+      message: "Dry run complete. No GitHub API call was made.",
+      preview: {
+        endpoint,
+        payload: requestPayload,
+      },
+    };
+  }
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
@@ -55,10 +75,7 @@ async function postPullRequestReview(payload) {
       "User-Agent": "northline-review-bot-demo",
       "X-GitHub-Api-Version": "2022-11-28",
     },
-    body: JSON.stringify({
-      body,
-      event: "COMMENT",
-    }),
+    body: JSON.stringify(requestPayload),
   });
 
   if (!response.ok) {
