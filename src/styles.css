@@ -1,0 +1,170 @@
+:root {
+  --sand: #f7f2ea;
+  --ink: #1e1b17;
+  --rust: #a5471f;
+  --clay: #e2cdb9;
+  --foam: #fffaf4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Gill Sans", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #ffe5cf 0%, transparent 42%),
+    radial-gradient(circle at 90% 20%, #f6dbc9 0%, transparent 36%),
+    var(--sand);
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.hero {
+  background: linear-gradient(130deg, #2f2016 0%, #4d3425 60%, #7a4427 100%);
+  color: #fff6ea;
+  border-radius: 24px;
+  padding: 34px;
+  box-shadow: 0 12px 34px rgba(58, 26, 5, 0.25);
+  animation: rise 700ms ease-out;
+}
+
+.badge {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.hero h1 {
+  margin: 12px 0;
+  line-height: 1.16;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+}
+
+.hero-copy {
+  max-width: 72ch;
+  margin: 0;
+  opacity: 0.95;
+}
+
+.products {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 22px;
+}
+
+.card {
+  background: var(--foam);
+  border: 1px solid #e9d6c2;
+  border-radius: 18px;
+  padding: 18px;
+  animation: rise 700ms ease-out;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.price {
+  margin: 0 0 6px;
+  color: var(--rust);
+  font-weight: 700;
+}
+
+.card button,
+.post {
+  margin-top: 12px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 14px;
+  background: linear-gradient(110deg, #a94a22, #d36527);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.automation {
+  margin-top: 24px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1.4fr;
+}
+
+.roadmap,
+.panel {
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid #dec8b5;
+  background: var(--foam);
+}
+
+.roadmap ol {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.panel label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.panel input,
+.panel textarea {
+  margin-top: 6px;
+  width: 100%;
+  border: 1px solid #d5baa3;
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+  background: #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.findings {
+  border: 1px dashed #cfb39a;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fffcf8;
+}
+
+.findings h3 {
+  margin-top: 0;
+}
+
+.status {
+  min-height: 1.2em;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 960px) {
+  .automation {
+    grid-template-columns: 1fr;
+  }
+}
