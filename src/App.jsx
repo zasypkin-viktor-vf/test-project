@@ -25,6 +25,17 @@ const roadmap = [
   "Publish review comment to GitHub PR",
 ];
 
+const testimonials = [
+  {
+    quote: "Northline turned our morning queue into a ritual. Even our remote team asks what blend we serve.",
+    author: "Lena, Studio Manager at Skag Labs",
+  },
+  {
+    quote: "The subscription planner is simple, and the roast profile cards are perfect for staff training.",
+    author: "Ishan, Head of Ops at Harbor Works",
+  },
+];
+
 function buildFindingsFromText(changeText) {
   const lines = changeText
     .split("\n")
@@ -117,6 +128,31 @@ export default function App() {
             <button type="button">Add to Cart</button>
           </article>
         ))}
+      </section>
+
+      <section className="storyline">
+        <article className="story-panel">
+          <h2>From Nordic Docks to Urban Cafes</h2>
+          <p>
+            Northline sources micro-lots from high-altitude farms, then profiles each roast in small batches. The
+            desktop storefront showcases a realistic commerce narrative so the automation demo feels anchored in a
+            real business context.
+          </p>
+          <p>
+            Every product card is paired with tasting notes, while the review bot panel demonstrates how internal
+            engineering workflows can live side-by-side with customer-facing surfaces.
+          </p>
+        </article>
+
+        <article className="testimonial-panel">
+          <h2>What Partners Say</h2>
+          {testimonials.map((item) => (
+            <blockquote key={item.author}>
+              <p>{item.quote}</p>
+              <cite>{item.author}</cite>
+            </blockquote>
+          ))}
+        </article>
       </section>
 
       <section className="automation">
